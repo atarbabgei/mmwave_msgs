@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(mmwave_msgs)
+if(NOT DEFINED Python3_EXECUTABLE)
+  set(Python3_EXECUTABLE /usr/bin/python3)  # the one ROS uses
+endif()
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+rosidl_generate_interfaces(${PROJECT_NAME} msg/RawFrame.msg msg/RadarInfo.msg DEPENDENCIES geometry_msgs std_msgs)
+ament_export_dependencies(rosidl_default_runtime)
+ament_package()
